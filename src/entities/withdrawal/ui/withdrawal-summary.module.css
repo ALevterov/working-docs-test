@@ -1,0 +1,71 @@
+.summary {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.title {
+  font-size: 1.1rem;
+}
+
+.badge {
+  font-size: 0.8rem;
+  border-radius: 999px;
+  border: 1px solid rgb(157 202 255 / 52%);
+  background: rgb(13 40 66 / 55%);
+  color: #cde8ff;
+  padding: 0.3rem 0.52rem;
+}
+
+.badge[data-status="processing"] {
+  border-color: rgb(255 219 132 / 75%);
+  color: #ffd985;
+}
+
+.badge[data-status="completed"] {
+  border-color: rgb(127 233 177 / 72%);
+  color: #88f1bc;
+}
+
+.badge[data-status="failed"] {
+  border-color: rgb(255 149 149 / 72%);
+  color: #ff9f9f;
+}
+
+.cacheNote {
+  font-size: 0.8rem;
+  color: #9acef6;
+}
+
+.grid {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.grid div {
+  display: grid;
+  gap: 0.2rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(149 202 254 / 17%);
+  background: rgb(7 27 48 / 46%);
+  padding: 0.65rem;
+}
+
+.grid dt {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.grid dd {
+  margin: 0;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}

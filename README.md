@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Test Assignment - Withdraw Flow
 
-## Getting Started
+Реализация тестового задания `frontend-test-assignment.md` на **Next.js App Router + TypeScript**.
 
-First, run the development server:
+## Что реализовано
+
+- Страница `Withdraw` с полями:
+  - `amount` (> 0)
+  - `destination`
+  - `confirm` (checkbox)
+- Submit доступен только при валидной форме.
+- Во время запроса submit заблокирован.
+- Интеграция с API:
+  - `POST /v1/withdrawals`
+  - `GET /v1/withdrawals/{id}`
+- Отправка `idempotency_key`.
+- Понятная обработка `409`.
+- Retry после сетевой ошибки без потери введенных данных.
+- После успеха отображается созданная заявка и ее статус.
+- Защита от двойного submit (UI + guard в store).
+- Состояния `idle/loading/success/error`.
+- Минимальные тесты из ТЗ (3 шт).
+
+## Дополнительно
+
+- Восстановление последней успешно созданной заявки после reload (TTL: 5 минут).
+- Аккуратный адаптивный UI (desktop/mobile).
+
+## Стек
+
+- Next.js 16 (App Router)
+- TypeScript
+- Zustand
+- Vitest + Testing Library
+
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Открыть: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Тесты и проверка
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-## Learn More
+## Архитектура (FSD)
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+  app/
+    page.tsx
+    v1/withdrawals/route.ts
+    v1/withdrawals/[id]/route.ts
+  entities/
+    withdrawal/
+      api/withdrawals-api.ts
+      model/types.ts
+      ui/withdrawal-summary.tsx
+  features/
+    withdrawal-request/
+      model/withdraw-store.ts
+      ui/withdrawal-form.tsx
+      ui/withdrawal-form.test.tsx
+  widgets/
+    withdraw/ui/withdraw-widget.tsx
+  shared/
+    api/http.ts
+    lib/date.ts
+    lib/withdrawal-cache.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Security note (auth)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+В этом тестовом проекте полноценная auth-система не требуется. Если бы использовался access token, его не стоит хранить в `localStorage`.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Прод-подход:
+- короткоживущий access token в памяти приложения;
+- refresh token в `HttpOnly + Secure + SameSite` cookie;
+- ротация refresh token и server-side invalidation.

@@ -1,0 +1,134 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.status {
+  font-size: 0.82rem;
+  padding: 0.3rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid rgb(158 206 255 / 50%);
+  background: rgb(13 40 66 / 54%);
+  color: #cde8ff;
+}
+
+.status[data-state="loading"] {
+  border-color: rgb(255 219 132 / 75%);
+  color: #ffd985;
+}
+
+.status[data-state="error"] {
+  border-color: rgb(255 149 149 / 72%);
+  color: #ff9f9f;
+}
+
+.status[data-state="success"] {
+  border-color: rgb(127 233 177 / 72%);
+  color: #88f1bc;
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.88rem;
+  color: #deebfa;
+}
+
+.input {
+  width: 100%;
+  height: 2.85rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgb(160 212 255 / 34%);
+  background: rgb(11 32 54 / 73%);
+  color: var(--text-primary);
+  padding: 0 0.85rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input:focus-visible {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgb(143 240 188 / 22%);
+}
+
+.input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.input[type="number"]::-webkit-outer-spin-button,
+.input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.checkbox {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #79dca5;
+  flex-shrink: 0;
+}
+
+.submitButton {
+  border: none;
+  border-radius: 0.95rem;
+  height: 2.9rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #62bbff 0%, #83f0be 100%);
+  color: #0d1f31;
+  cursor: pointer;
+  transition: transform 150ms ease, filter 150ms ease, opacity 150ms ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.submitButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.errorBox {
+  border-radius: 0.85rem;
+  border: 1px solid rgb(255 157 157 / 42%);
+  background: rgb(72 23 34 / 45%);
+  color: #ffd0d0;
+  padding: 0.8rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.retryButton {
+  border: 1px solid rgb(255 217 134 / 66%);
+  border-radius: 0.68rem;
+  background: rgb(255 191 82 / 16%);
+  color: #ffd37f;
+  padding: 0.42rem 0.65rem;
+  justify-self: flex-start;
+  cursor: pointer;
+}

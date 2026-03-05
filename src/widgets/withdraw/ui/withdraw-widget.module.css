@@ -1,0 +1,33 @@
+.card {
+  position: relative;
+  border-radius: 1.4rem;
+  border: 1px solid var(--surface-border);
+  background: linear-gradient(165deg, rgb(7 19 36 / 90%) 15%, rgb(9 29 50 / 83%) 100%);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 28px 65px rgb(0 0 0 / 28%);
+  padding: 1.2rem;
+  overflow: hidden;
+  display: grid;
+  gap: 1rem;
+}
+
+.panelGlow {
+  position: absolute;
+  inset: -80px auto auto -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(116 193 255 / 36%) 0%, transparent 72%);
+}
+
+.summaryWrap {
+  border-top: 1px solid rgb(153 204 255 / 20%);
+  padding-top: 1rem;
+}
+
+@media (max-width: 720px) {
+  .card {
+    padding: 1rem;
+  }
+}
